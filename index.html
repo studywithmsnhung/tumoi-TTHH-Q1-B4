@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Từ mới — Bài 4 | studywithmsnhung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3/dist/hanzi-writer.min.js"></script>
+<style>
+  :root{
+    --primary:#8B1E28;
+    --primary-dark:#6B151F;
+    --bg-soft:#FBEAE6;
+    --bg-page:#FDF6F3;
+    --card:#FFFFFF;
+    --gold:#D9A875;
+    --text:#3A2020;
+    --text-soft:#7A5C55;
+    --radius:16px;
+    --shadow:0 4px 18px rgba(139,30,40,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Be Vietnam Pro', sans-serif;
+    background:var(--bg-page);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .zh{ font-family:'Noto Sans SC', sans-serif; }
+  .app{ max-width:760px; margin:0 auto; padding:0 0 40px; }
+
+  /* ============ HEADER (chuẩn dùng chung cho mọi template) ============ */
+  header.topbar{
+    position:relative;
+    background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color:#fff;
+    padding:14px 20px 24px;
+    text-align:center;
+  }
+  .brand-mini{
+    position:absolute; top:12px; left:16px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .brand-badge-sm{
+    width:28px; height:28px; min-width:28px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.55);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700;
+  }
+  .brand-mini-text{ display:flex; flex-direction:column; line-height:1.2; text-align:left; }
+  .brand-name{ font-family:'Quicksand', sans-serif; font-weight:700; font-size:11px; letter-spacing:.2px; }
+  .brand-slogan{ font-size:9px; opacity:.75; font-style:italic; }
+  .topic-block{ padding-top:32px; }
+  .topic-tag{
+    display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.3px;
+    background:rgba(255,255,255,0.16); padding:3px 10px; border-radius:20px; margin-bottom:8px;
+  }
+  .topic-title{ margin:0; font-family:'Quicksand', sans-serif; font-weight:700; font-size:20px; line-height:1.35; }
+  @media (max-width:360px){ .brand-slogan{ display:none; } }
+
+  main{ padding:16px 20px 0; }
+
+  .hint-box{
+    background:var(--bg-soft); border-left:4px solid var(--gold);
+    padding:10px 14px; border-radius:8px; font-size:13.5px; color:var(--text-soft);
+    margin-bottom:16px;
+  }
+
+  .section-title{
+    font-family:'Quicksand', sans-serif; font-weight:700; font-size:15px; color:var(--primary-dark);
+    margin:22px 0 10px; display:flex; align-items:center; gap:8px;
+  }
+  .section-title .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border-radius:50%; background:var(--primary); color:#fff;
+    font-size:11px; font-weight:700;
+  }
+
+  /* ============ Bảng tổng hợp từ mới ============ */
+  .vocab-table-wrap{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    overflow:hidden; margin-bottom:8px;
+  }
+  table.vocab-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.vocab-table thead th{
+    background:var(--primary); color:#fff; font-family:'Quicksand', sans-serif; font-weight:600;
+    font-size:12px; text-align:left; padding:9px 10px; white-space:nowrap;
+  }
+  table.vocab-table tbody td{
+    padding:9px 10px; border-bottom:1px solid #F0DED8; vertical-align:top;
+  }
+  table.vocab-table tbody tr:last-child td{ border-bottom:none; }
+  table.vocab-table tbody tr:nth-child(even){ background:var(--bg-soft); }
+  table.vocab-table td.t-hanzi{ font-size:16px; font-weight:700; }
+  table.vocab-table td.t-pinyin{ color:var(--gold); font-style:italic; white-space:nowrap; }
+  table.vocab-table td.t-pos{ color:var(--primary-dark); white-space:nowrap; }
+  table.vocab-table td.t-meaning{ color:var(--text); }
+
+  /* ============ Thẻ từ vựng chi tiết ============ */
+  .vocab-card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:16px 18px; margin-bottom:14px;
+  }
+  .vocab-index{
+    display:inline-block; font-size:11.5px; font-weight:700; color:#fff;
+    background:var(--primary); padding:3px 10px; border-radius:20px; margin-bottom:10px;
+  }
+  .vocab-head{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 12px;
+    padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid #F0DED8;
+  }
+  .vocab-hanzi{ font-size:28px; font-weight:700; color:var(--text); }
+  .vocab-pinyin{ font-size:14.5px; color:var(--gold); font-style:italic; }
+  .pos-badge{
+    font-size:11.5px; font-weight:600; color:var(--primary-dark);
+    background:var(--bg-soft); border:1px solid #EAC9C0; padding:2px 9px; border-radius:20px;
+  }
+
+  .vocab-row{ display:flex; gap:8px; font-size:14px; line-height:1.6; margin-bottom:10px; }
+  .vocab-row .label{ min-width:64px; font-weight:600; color:var(--primary-dark); flex-shrink:0; }
+  .vocab-row .value{ color:var(--text); }
+
+  /* ============ Bút thuận (hoạt ảnh nét chữ) ============ */
+  .stroke-block{ margin-top:4px; }
+  .stroke-label-row{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;
+  }
+  .stroke-label{ font-size:13px; font-weight:600; color:var(--primary-dark); }
+  .replay-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'Be Vietnam Pro', sans-serif; font-size:12px; font-weight:600;
+    color:var(--primary); background:var(--bg-soft); border:1px solid #EAC9C0;
+    padding:5px 12px; border-radius:20px; cursor:pointer; transition:background .15s;
+  }
+  .replay-btn:hover{ background:#F5D9D2; }
+  .replay-btn:active{ transform:scale(.97); }
+  .stroke-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .stroke-char{
+    position:relative; width:88px; height:88px; border-radius:10px;
+    border:1.5px solid var(--gold); background:var(--bg-page);
+    background-image:
+      linear-gradient(to right, #E9CFC7 1px, transparent 1px),
+      linear-gradient(to bottom, #E9CFC7 1px, transparent 1px);
+    background-size:100% 50%, 50% 100%;
+    background-position:center;
+    background-repeat:no-repeat;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+
+  .brand-foot{
+    text-align:center; font-size:11.5px; color:var(--text-soft); opacity:.8;
+    padding:18px 20px 4px; font-family:'Quicksand', sans-serif; font-weight:600;
+  }
+  .brand-foot span{ opacity:.7; font-weight:500; font-style:italic; }
+
+  @media (max-width:480px){
+    .topic-title{ font-size:18px; }
+    .vocab-hanzi{ font-size:25px; }
+    .vocab-row .label{ min-width:56px; font-size:13px; }
+    table.vocab-table{ font-size:12.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-mini">
+      <span class="brand-badge-sm zh">友</span>
+      <div class="brand-mini-text">
+        <span class="brand-name">studywithmsnhung</span>
+        <span class="brand-slogan">Be your language partner</span>
+      </div>
+    </div>
+    <div class="topic-block">
+      <span class="topic-tag">Từ vựng · Bút thuận</span>
+      <h1 class="topic-title zh" id="topicTitle">Từ mới — Bài 4: 电影开始了吗？</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="hint-box">Bảng tổng hợp từ mới của bài, và bên dưới là từng từ kèm hoạt ảnh thứ tự nét chữ (bút thuận) — hoạt ảnh tự chạy khi thẻ hiện ra, bấm nút "Xem lại" để xem lại.</div>
+
+    <div class="section-title"><span class="num">1</span>Bảng từ mới</div>
+    <div class="vocab-table-wrap">
+      <table class="vocab-table">
+        <thead>
+          <tr><th>Hán tự</th><th>Pinyin</th><th>Từ loại</th><th>Ý nghĩa</th></tr>
+        </thead>
+        <tbody id="vocabTableBody"><!-- render bằng JS từ mảng VOCAB --></tbody>
+      </table>
+    </div>
+
+    <div class="section-title"><span class="num">2</span>Chi tiết &amp; bút thuận</div>
+    <div id="vocabList"><!-- render bằng JS từ mảng VOCAB --></div>
+  </main>
+
+  <footer class="brand-foot">studywithmsnhung <span>· Be your language partner</span></footer>
+</div>
+
+<script>
+/* ============ DỮ LIỆU TỪ VỰNG ============
+   Khi tạo bài mới: CHỈ cần thay mảng VOCAB bằng bộ từ thật (giữ nguyên cấu
+   trúc field) và đổi topic-tag/topicTitle trong HTML phía trên — không cần
+   sửa lại CSS/JS.
+
+   Mỗi từ gồm:
+   - hanzi:    chữ Hán (có thể là từ nhiều chữ, vd '学生')
+   - pinyin:   phiên âm pinyin
+   - pos:      từ loại (vd 'Danh từ', 'Động từ', 'Tính từ', 'Phó từ', 'Lượng từ'...)
+   - meaning:  nghĩa tiếng Việt */
+const VOCAB = [
+  { hanzi:'睡觉',   pinyin:'shuìjiào',   pos:'Động từ',  meaning:'ngủ' },
+  { hanzi:'睡',     pinyin:'shuì',       pos:'Động từ',  meaning:'ngủ' },
+  { hanzi:'了',     pinyin:'le',         pos:'Trợ từ',   meaning:'rồi (biểu thị hành động đã xảy ra/hoàn thành, hoặc có sự thay đổi)' },
+  { hanzi:'还',     pinyin:'hái',        pos:'Phó từ',   meaning:'vẫn, còn' },
+  { hanzi:'明天',   pinyin:'míngtiān',   pos:'Danh từ',  meaning:'ngày mai' },
+  { hanzi:'下午',   pinyin:'xiàwǔ',      pos:'Danh từ',  meaning:'buổi chiều' },
+  { hanzi:'课',     pinyin:'kè',         pos:'Danh từ',  meaning:'tiết học, bài học, lớp học' },
+  { hanzi:'两',     pinyin:'liǎng',      pos:'Số từ',    meaning:'hai (dùng trước lượng từ)' },
+  { hanzi:'点',     pinyin:'diǎn',       pos:'Lượng từ', meaning:'giờ (khi nói giờ), điểm' },
+  { hanzi:'上课',   pinyin:'shàngkè',    pos:'Động từ',  meaning:'vào lớp, lên lớp, học' },
+  { hanzi:'分',     pinyin:'fēn',        pos:'Lượng từ', meaning:'phút (khi nói giờ)' },
+  { hanzi:'下课',   pinyin:'xiàkè',      pos:'Động từ',  meaning:'tan học, tan lớp' },
+  { hanzi:'和',     pinyin:'hé',         pos:'Liên từ',  meaning:'và, với' },
+  { hanzi:'去',     pinyin:'qù',         pos:'Động từ',  meaning:'đi' },
+  { hanzi:'看',     pinyin:'kàn',        pos:'Động từ',  meaning:'xem, nhìn, đọc' },
+  { hanzi:'电影',   pinyin:'diànyǐng',   pos:'Danh từ',  meaning:'phim, điện ảnh' },
+  { hanzi:'开始',   pinyin:'kāishǐ',     pos:'Động từ',  meaning:'bắt đầu' },
+  { hanzi:'半',     pinyin:'bàn',        pos:'Số từ',    meaning:'nửa, rưỡi' },
+  { hanzi:'现在',   pinyin:'xiànzài',    pos:'Danh từ',  meaning:'bây giờ, hiện tại' },
+  { hanzi:'刻',     pinyin:'kè',         pos:'Lượng từ', meaning:'khắc (15 phút)' },
+  { hanzi:'分钟',   pinyin:'fēnzhōng',   pos:'Lượng từ', meaning:'phút (khoảng thời gian)' },
+  { hanzi:'想',     pinyin:'xiǎng',      pos:'Động từ',  meaning:'muốn, nghĩ, nhớ' },
+  { hanzi:'喝',     pinyin:'hē',         pos:'Động từ',  meaning:'uống' },
+  { hanzi:'咖啡',   pinyin:'kāfēi',      pos:'Danh từ',  meaning:'cà phê' },
+  { hanzi:'买',     pinyin:'mǎi',        pos:'Động từ',  meaning:'mua' },
+  { hanzi:'洗手间', pinyin:'xǐshǒujiān', pos:'Danh từ',  meaning:'nhà vệ sinh, phòng vệ sinh' },
+  { hanzi:'洗',     pinyin:'xǐ',         pos:'Động từ',  meaning:'rửa, giặt, tắm' },
+];
+
+function renderTable(){
+  const body = document.getElementById('vocabTableBody');
+  body.innerHTML = VOCAB.map(v => `
+    <tr>
+      <td class="t-hanzi zh">${v.hanzi}</td>
+      <td class="t-pinyin">${v.pinyin}</td>
+      <td class="t-pos">${v.pos}</td>
+      <td class="t-meaning">${v.meaning}</td>
+    </tr>
+  `).join('');
+}
+
+function renderVocab(){
+  const box = document.getElementById('vocabList');
+  box.innerHTML = VOCAB.map((v, idx) => `
+    <div class="vocab-card" data-idx="${idx}">
+      <span class="vocab-index">Từ ${idx+1}</span>
+      <div class="vocab-head">
+        <span class="vocab-hanzi zh">${v.hanzi}</span>
+        <span class="vocab-pinyin">${v.pinyin}</span>
+        <span class="pos-badge">${v.pos}</span>
+      </div>
+      <div class="vocab-row"><span class="label">Ý nghĩa</span><span class="value">${v.meaning}</span></div>
+      <div class="stroke-block">
+        <div class="stroke-label-row">
+          <span class="stroke-label">Bút thuận</span>
+          <button type="button" class="replay-btn" data-replay="${idx}">↻ Xem lại</button>
+        </div>
+        <div class="stroke-row" id="strokeRow-${idx}">
+          ${v.hanzi.split('').map((ch, ci) => `<div class="stroke-char" id="stroke-${idx}-${ci}"></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============ Khởi tạo HanziWriter cho từng chữ ============ */
+const writerCache = {}; // key "idx-ci" -> HanziWriter instance
+
+function getWriter(idx, ci, hanzi){
+  const key = idx + '-' + ci;
+  if (!writerCache[key]) {
+    writerCache[key] = HanziWriter.create('stroke-' + idx + '-' + ci, hanzi, {
+      width: 88,
+      height: 88,
+      padding: 6,
+      showOutline: true,
+      strokeAnimationSpeed: 1,
+      delayBetweenStrokes: 250,
+      strokeColor: '#3A2020',
+      outlineColor: '#E9CFC7',
+      radicalColor: '#8B1E28',
+    });
+  }
+  return writerCache[key];
+}
+
+// Phát hoạt ảnh lần lượt từng chữ trong 1 từ (vd 学 rồi đến 生)
+function playWord(idx){
+  const v = VOCAB[idx];
+  const chars = v.hanzi.split('');
+  let i = 0;
+  function next(){
+    if (i >= chars.length) return;
+    const writer = getWriter(idx, i, chars[i]);
+    writer.hideCharacter();
+    writer.animateCharacter({
+      onComplete: function(){ i++; next(); }
+    });
+  }
+  next();
+}
+
+function initWriters(){
+  VOCAB.forEach((v, idx) => {
+    v.hanzi.split('').forEach((ch, ci) => getWriter(idx, ci, ch));
+  });
+}
+
+// Tự động chạy 1 lần khi thẻ từ cuộn vào màn hình + nút "Xem lại"
+function initAutoplayAndReplay(){
+  const played = {};
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Number(entry.target.dataset.idx);
+        if (!played[idx]) {
+          played[idx] = true;
+          playWord(idx);
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.vocab-card').forEach(card => observer.observe(card));
+
+  document.querySelectorAll('.replay-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.replay);
+      playWord(idx);
+    });
+  });
+}
+
+renderTable();
+renderVocab();
+initWriters();
+initAutoplayAndReplay();
+</script>
+</body>
+</html>
